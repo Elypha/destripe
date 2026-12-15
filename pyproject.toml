@@ -1,0 +1,27 @@
+[project]
+name = "destripe"
+version = "0.1.0"
+description = "Reduce diagonal crosshatching in ImageGen illustrations."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy==2.5.5",
+    "opencv-contrib-python==5.1.0.95",
+    "pillow==13.0.0",
+]
+
+[project.scripts]
+destripe = "destripe.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-root = ""
+source-include = ["clean.py", "README.zh-CN.md", "README.ja.md", "uv.lock"]
+
+[tool.ruff]
+line-length = 120
